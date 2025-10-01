@@ -1,3 +1,65 @@
+# NeuroDesk Frontend
+
+Next.js 14 app for NeuroDesk. Authenticated UI to upload PDFs, start a chat per document, browse chat history, and provide feedback on answers. Works against the FastAPI backend.
+
+## Stack
+
+- Next.js App Router (React 18)
+- TypeScript
+- Axios with interceptors (`lib/http.ts`)
+- Zustand for auth persistence (`store/auth.ts`)
+- React Hook Form + Zod for forms
+- @tanstack/react-query for data fetching and caching
+- Tailwind CSS / shadcn/ui button
+
+## Environment
+
+Create `.env.local`:
+```
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+## Setup & Run
+
+```
+pnpm install   # or npm install / yarn
+pnpm dev       # or npm run dev
+```
+
+The app expects the backend running at `NEXT_PUBLIC_API_BASE_URL`.
+
+## App Structure
+
+- `app/(auth)/login` and `app/(auth)/signup`: public auth pages
+- `app/(protected)/app/new`: upload a PDF and start a chat
+- `app/(protected)/app/chat/[docId]`: chat UI for a specific document collection
+- `lib/api.ts`: API helpers for JSON and file uploads
+- `lib/http.ts`: Axios instance with auth token injection and error normalization
+- `store/auth.ts`: persisted auth store `{ token, user }`
+
+## Flows
+
+1) Signup → Login → token persisted to `localStorage` via Zustand
+2) Upload PDF (`/documents/upload`) → backend creates a user-specific Chroma collection
+3) Redirect to `/app/chat/[docId]` where `docId` is the collection name
+4) Ask questions via `/ai/ask?query=...&collection_name=...`
+5) History is loaded via `/documents/{collection_name}/messages` with infinite pagination
+6) Provide thumbs up/down: `/ai/ask/feedback`
+
+## Scripts
+
+```
+pnpm dev
+pnpm build
+pnpm start
+```
+
+## Notes
+
+- Ensure CORS in the backend allows the frontend origin (`http://localhost:3000` by default)
+- Only PDF uploads are supported, up to 10MB
+- The backend supports OpenAI or Google Gemini LLMs (configure env vars)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
