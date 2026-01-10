@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/auth";
 import { useEffect } from "react";
+import Link from "next/link";
 
 const schema = z.object({
   name: z.string().min(2, "Name is too short"),
@@ -111,6 +112,14 @@ export default function SignupPage() {
         <Button disabled={isSubmitting} className="w-full">
           {isSubmitting ? "Creating account..." : "Create account"}
         </Button>
+        <Link href="/login" className="flex items-center">
+          <p className="text-sm text-muted-foreground">
+            Already have an account?
+          </p>
+          <Button variant="ghost" className="underline">
+            Sign in
+          </Button>
+        </Link>
       </form>
     </main>
   );

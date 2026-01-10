@@ -136,6 +136,35 @@ export default function ChatPage() {
             </Button>
           </div>
         )}
+        {!history.isLoading && messages.length === 0 && (
+          <div className="flex flex-col items-center justify-center h-64 text-center p-8">
+            <div className="bg-primary/10 p-4 rounded-full mb-4">
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="32" 
+                height="32" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+                className="text-primary"
+              >
+                <path d="M12 8V4H8" />
+                <rect width="16" height="12" x="4" y="8" rx="2" />
+                <path d="M2 14h2" />
+                <path d="M20 14h2" />
+                <path d="M15 13v2" />
+                <path d="M9 13v2" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-medium mb-2">No messages yet</h3>
+            <p className="text-muted-foreground text-sm max-w-md">
+              Start a conversation by typing a message below. Ask questions about your document or request information.
+            </p>
+          </div>
+        )}
         {messages?.map((m) => (
           <div
             key={m.id}

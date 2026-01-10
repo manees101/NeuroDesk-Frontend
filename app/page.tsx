@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/auth";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   const router = useRouter();
@@ -23,10 +24,12 @@ export default function Home() {
             <Button onClick={() => router.push("/app")}>Go To Dashboard</Button>
           ) : (
             <>
-              <Button variant="ghost" onClick={() => router.push("/login")}>
-                Login
-              </Button>
-              <Button onClick={() => router.push("/login")}>Get started</Button>
+              <Link href="/login">
+                <Button variant="ghost">Login</Button>
+              </Link>
+              <Link href="/signup">
+                <Button>Get started</Button>
+              </Link>
             </>
           )}
         </div>
@@ -68,9 +71,51 @@ export default function Home() {
               )}
             </div>
           </div>
-          <div className="relative h-[280px] md:h-[420px]">
+          <div className="relative h-[280px] md:h-[420px] overflow-hidden">
             <div className="absolute inset-0 rounded-xl border bg-gradient-to-br from-background to-muted shadow-xl" />
-            <div className="absolute inset-4 rounded-lg bg-background/40 backdrop-blur border animate-in fade-in zoom-in-50" />
+            <div className="absolute inset-4 rounded-lg bg-background/40 backdrop-blur border animate-in fade-in zoom-in-50 p-4 flex flex-col">
+              {/* Chat bubbles */}
+              <div className="flex-1 flex flex-col gap-3 overflow-y-auto">
+                {/* Bot message */}
+                <div className="flex items-start gap-2 max-w-[85%] self-start">
+                  <div className="bg-primary/10 p-2 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                      <path d="M12 8V4H8" className="animate-pulse"/>
+                      <rect width="16" height="12" x="4" y="8" rx="2" />
+                      <path d="M2 14h2" className="animate-pulse" />
+                      <path d="M20 14h2" className="animate-pulse" />
+                      <path d="M15 13v2" className="animate-pulse" />
+                      <path d="M9 13v2" className="animate-pulse" />
+                    </svg>
+                  </div>
+                  <div className="bg-muted/50 rounded-2xl rounded-tl-none px-4 py-2 text-sm">
+                    <p>Hello! I'm your AI assistant.</p>
+                    <p>How can I help you today?</p>
+                  </div>
+                </div>
+
+                {/* Typing indicator */}
+                <div className="flex items-center gap-1 pl-2 mt-4">
+                  <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                </div>
+
+                {/* Floating icons */}
+                <div className="absolute bottom-4 right-4 flex flex-col items-center gap-2">
+                  <div className="p-2 bg-primary/10 rounded-full animate-float" style={{ animationDelay: '0s' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </div>
+                  <div className="p-2 bg-primary/10 rounded-full animate-float" style={{ animationDelay: '1s' }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>

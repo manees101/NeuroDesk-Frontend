@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import type { LoginResponse } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import Link from "next/link";
 
 const schema = z.object({
   email: z.string().email(),
@@ -44,11 +45,11 @@ export default function LoginPage() {
     }
   };
   console.log("token", token);
-  
+
   useEffect(() => {
     if (token) router.replace("/app");
   }, [token, router]);
-  
+
   return (
     <main className="min-h-dvh flex items-center justify-center p-6">
       <form
@@ -84,10 +85,16 @@ export default function LoginPage() {
             <p className="text-sm text-red-500">{errors.password.message}</p>
           )}
         </div>
-        <div className="flex justify-center w-full">
+        <div className="flex flex-col items-center justify-center w-full gap-2">
           <Button disabled={isSubmitting} type="submit" variant={"default"}>
             {isSubmitting ? "Signing in..." : "Sign in"}
           </Button>
+          <Link href="/signup" className="flex items-center">
+            <p className="text-sm text-muted-foreground">
+              Don't have an account?{" "}
+            </p>{" "}
+            <Button variant="ghost" className="underline">Sign up</Button>
+          </Link>
         </div>
       </form>
     </main>
