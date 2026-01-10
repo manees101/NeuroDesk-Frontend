@@ -91,8 +91,8 @@ export default function LoginPage() {
           </Button>
           <Link href="/signup" className="flex items-center">
             <p className="text-sm text-muted-foreground">
-              Don't have an account?{" "}
-            </p>{" "}
+              Don&apos;t have an account?{" "}
+            </p>
             <Button variant="ghost" className="underline">Sign up</Button>
           </Link>
         </div>

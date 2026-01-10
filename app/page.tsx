@@ -89,7 +89,7 @@ export default function Home() {
                     </svg>
                   </div>
                   <div className="bg-muted/50 rounded-2xl rounded-tl-none px-4 py-2 text-sm">
-                    <p>Hello! I'm your AI assistant.</p>
+                    <p>Hello! I&apos;m your AI assistant.</p>
                     <p>How can I help you today?</p>
                   </div>
                 </div>
